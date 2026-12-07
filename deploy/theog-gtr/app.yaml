@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: theog-gtr
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: theog-gtr
