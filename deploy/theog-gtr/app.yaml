@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: theog-gtr
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: theog-gtr
+  template:
+    metadata:
+      labels:
+        app: theog-gtr
+    spec:
+      imagePullSecrets:
+        - name: harbor-pull
+      containers:
+        - name: web
+          image: host.minikube.internal:8443/theog-gtr/theog-gtr@sha256:ea9b1b517d4f8145782e62ccf98c755e853469082855c5e324a86902857272bd
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: theog-gtr
+spec:
+  selector:
+    app: theog-gtr
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
