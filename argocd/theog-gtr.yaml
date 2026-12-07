@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: theog-gtr
+  namespace: argocd
+spec:
+  sourceRepos:
+    - https://github.com/shariq1356/theOG-GTR.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: theog-gtr
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: ""
+      kind: Service
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: theog-gtr
+  namespace: argocd
+spec:
+  project: theog-gtr
+  source:
+    repoURL: https://github.com/shariq1356/theOG-GTR.git
+    targetRevision: ci/jenkins-harbor
+    path: deploy/theog-gtr
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: theog-gtr
+  syncPolicy:
+    automated:
+      selfHeal: true
